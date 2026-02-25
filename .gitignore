@@ -1,0 +1,12 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Mac
+.DS_Store
+
+# Variables de entorno
+.env
+
+# Builds
+front/build/
