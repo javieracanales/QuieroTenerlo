@@ -1,0 +1,91 @@
+/* App.css */
+/* Fondo infinito del sistema aplicado a la raíz */
+html {
+  background: linear-gradient(90deg, #9c3965 0%, #171a55 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: transparent !important;
+  font-family: 'Roboto', "Arial", sans-serif !important;
+}
+
+/* Contenedor principal de la aplicación */
+.App {
+  display: flex;
+  flex-direction: column; /* Apila Nav Bar arriba y Contenido abajo */
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* App.css */
+
+.navbar {
+  width: 100%; 
+  height: 70px;
+  /* Degradado: Transparente -> Color #57598e -> Transparente */
+  background: linear-gradient(
+    90deg, 
+    rgba(87, 89, 142, 0) 0%, 
+    rgba(87, 89, 142, 0.8) 50%, 
+    rgba(87, 89, 142, 0) 100%
+  ); 
+  backdrop-filter: blur(15px); 
+  -webkit-backdrop-filter: blur(15px);
+  /* Eliminamos el borde inferior para que el desvanecido se vea mejor */
+  border-bottom: none; 
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 100%;
+  padding: 0 5%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Opcional: Si quieres una línea muy sutil que también se desvanezca */
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    transparent 100%
+  );
+}
+
+.nav-container {
+  width: 100%;
+  padding: 0 5%;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-item {
+  color: #e7dad8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
