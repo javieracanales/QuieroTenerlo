@@ -1,0 +1,132 @@
+/* src/assets/login.css */
+
+.login-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.login-title {
+    color: #a24d7f; /* Color 2: Título llamativo */
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-description {
+    color: #efeddf; /* Color 5: Texto descriptivo suave */
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-card {
+    background: rgba(87, 89, 142, 0.3); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: #caa0b3; /* Color 3: Etiquetas de formulario */
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.input-group input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 12px 15px;
+    color: #e7dad8; /* Color 4: Texto de input */
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+}
+
+.input-group input::placeholder {
+    color: rgba(231, 218, 216, 0.4); /* Color 4 con transparencia */
+}
+
+.login-button {
+    background: #7b3774; /* Color 1: El más oscuro para la acción principal */
+    color: #efeddf; /* Color 5: Texto claro */
+    border: none;
+    border-radius: 20px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.login-button:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+/* --- ESTILOS PARA LOS BOTONES Y TEXTOS DE CAMBIO --- */
+
+.toggle-container {
+    margin-top: 10px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.toggle-text {
+    color: #efeddf; /* Color 5: Texto suave */
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.toggle-button {
+    background: none;
+    border: none;
+    color: #caa0b3; /* Color 3: Para resaltar el link */
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    padding: 5px;
+}
+
+.toggle-button:hover {
+    color: #a24d7f; /* Color 2: Resalte al pasar el mouse */
+}
+
+.input-group input.input-error {
+    border: 1px solid #ff4d4d; /* Borde rojo */
+    background: rgba(255, 77, 77, 0.1); /* Fondo ligeramente rojizo opcional */
+}
+
+.error-text {
+    color: #ff4d4d; /* Texto rojo */
+    font-size: 0.8rem;
+    margin-top: 5px;
+    margin-left: 10px;
+    font-weight: 500;
+}
+
+.error-text.central {
+    text-align: center;
+    margin-bottom: 10px;
+}
