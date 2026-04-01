@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getSeguimientos } from '../services/api'; 
 import '../assets/perfil.css';
 
 const Perfil = () => {
@@ -18,21 +19,41 @@ const Perfil = () => {
             setUser(parsedUser);
             setFormData(parsedUser);
             if (parsedUser.fotoPerfil) setProfileImage(parsedUser.fotoPerfil);
-            cargarSeguimientos();
+            cargarSeguimientosDesdeBD(parsedUser.id);
         } else {
             navigate('/login'); 
         }
     }, [navigate]);
 
-    const cargarSeguimientos = () => {
-        const data = JSON.parse(localStorage.getItem('seguimientos') || '[]');
-        setSeguimientos(data);
+    const cargarSeguimientosDesdeBD = async (idUsuario) => {
+        try {
+            const response = await getSeguimientos(idUsuario);
+            if (response.success) {
+                setSeguimientos(response.data || []);
+            }
+        } catch (error) {
+            console.error("Error de conexión:", error);
+        }
+    };
+
+    // Función para extraer y limpiar el nombre desde el link
+    const formatearNombreEvento = (url) => {
+        if (!url) return "Evento";
+        try {
+            const urlObj = new URL(url);
+            const pathSegments = urlObj.pathname.split('/').filter(segment => segment !== "");
+            // Tomamos el último segmento (ej: "bts-world-tour-...")
+            const slug = pathSegments[pathSegments.length - 1];
+            // Reemplazamos guiones por espacios y ponemos en mayúscula la primera letra
+            return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        } catch (e) {
+            return "Ver Seguimiento";
+        }
     };
 
     const eliminarSeguimiento = (id) => {
         const filtrados = seguimientos.filter((item) => item.id !== id);
         setSeguimientos(filtrados);
-        localStorage.setItem('seguimientos', JSON.stringify(filtrados));
     };
 
     const handleSave = () => {
@@ -48,6 +69,7 @@ const Perfil = () => {
     return (
         <div className="perfil-layout">
             <div className="perfil-container">
+                {/* ... (Sidebar se mantiene igual) */}
                 <div className="perfil-sidebar">
                     <div className={`perfil-avatar ${editMode ? 'editable' : ''}`} onClick={() => editMode && fileInputRef.current.click()}>
                         {profileImage ? <img src={profileImage} alt="Perfil" className="avatar-img" /> : <span className="avatar-letter">{user.nombre?.charAt(0).toUpperCase()}</span>}
@@ -80,7 +102,8 @@ const Perfil = () => {
                                                 <span className="icon-display">{item.tipo === 'evento' ? '🎫' : '📦'}</span>
                                             </div>
                                             <div className="yt-details">
-                                                <h4 className="yt-title">Seguimiento {item.tipo}</h4>
+                                                {/* Título dinámico desde el link */}
+                                                <h4 className="yt-title">{formatearNombreEvento(item.link)}</h4>
                                                 <p className="yt-status">Estado: <strong>{item.estado}</strong></p>
                                                 <div className="yt-card-actions">
                                                     <a href={item.link} target="_blank" rel="noreferrer" className="yt-link">Ver Link</a>

@@ -1,7 +1,8 @@
-const API_URL = 'http://localhost:3001/api/usuarios'; // Ajusta al puerto del backend si es distinto
+const BASE_URL = 'http://localhost:3001/api';
 
 export const login = async (credentials) => {
-    const response = await fetch(`${API_URL}/login`, {
+    // Usamos BASE_URL para ser consistentes
+    const response = await fetch(`${BASE_URL}/usuarios/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credentials)
@@ -10,7 +11,7 @@ export const login = async (credentials) => {
 };
 
 export const register = async (userData) => {
-    const response = await fetch(`${API_URL}/registrar`, {
+    const response = await fetch(`${BASE_URL}/usuarios/registrar`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData)
@@ -18,3 +19,7 @@ export const register = async (userData) => {
     return response.json();
 };
 
+export const getSeguimientos = async (idUsuario) => {
+    const response = await fetch(`${BASE_URL}/seguimientos/usuario/${idUsuario}`);
+    return response.json();
+};
