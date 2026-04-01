@@ -1,0 +1,126 @@
+
+.alarmas-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 100px; /* Espacio para la navbar */
+    min-height: 100vh;
+    background-color: #efeddf; /* Color 5: Fondo muy claro */
+    font-family: 'Roboto', sans-serif;
+}
+
+.alarmas-header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 700px;
+}
+
+.alarmas-header .title-page {
+    color: #171a55; /* Azul noche original - Título oscuro */
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.alarmas-header .description-page {
+    color: #7b3774; /* Púrpura oscuro original - Texto secundario */
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* Estilo Barra de Búsqueda YouTube */
+.yt-search-container-event {
+    display: flex;
+    width: 650px;
+    max-width: 90vw;
+    height: 44px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 40px;
+}
+
+.yt-search-input-event {
+    flex: 1;
+    border: 1px solid #caa0b3; /* Color 3: Borde suave */
+    border-radius: 40px 0 0 40px;
+    padding: 0 25px;
+    font-size: 16px;
+    background: #FFFFFF; /* Fondo input claro */
+    color: #171a55; /* Letra oscura */
+}
+
+.yt-search-input-event:focus {
+    outline: none;
+    border-color: #a24d7f; /* Color 2: Borde acento */
+}
+
+.yt-search-btn-event {
+    width: 70px;
+    background: #e7dad8; /* Color 4: Tono claro/beige */
+    border: 1px solid #caa0b3;
+    border-left: none;
+    border-radius: 0 40px 40px 0;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.2s;
+}
+
+.yt-search-btn-event:hover {
+    background: #caa0b3; /* Color 3 en hover */
+}
+
+/* Contenedor de Resultado Translúcido */
+.result-container-event {
+    margin-top: 40px;
+    text-align: center;
+    width: 550px;
+    max-width: 90vw;
+    padding: 30px;
+    background: rgba(231, 218, 216, 0.8); /* Color 4 con transparencia */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(162, 77, 127, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.event-info {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(123, 55, 116, 0.2);
+}
+
+.event-name {
+    color: #171a55; /* Azul noche - Título evento */
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.event-date {
+    color: #7b3774; /* Púrpura oscuro */
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+.validation-message-event {
+    color: #171a55; /* Letra oscura */
+    font-weight: 400;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.btn-add-alarm {
+    background: #7b3774; /* Púrpura oscuro - Botón acción */
+    color: #efeddf; /* Letra clara */
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Roboto', sans-serif;
+}
+
+.btn-add-alarm:hover {
+    background: #a24d7f; /* Color 2 en hover */
+    transform: translateY(-2px);
+}

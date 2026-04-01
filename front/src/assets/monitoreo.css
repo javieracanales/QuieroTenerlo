@@ -1,0 +1,64 @@
+/* src/assets/monitoreo.css */
+.monitoreo-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 100px;
+    min-height: 100vh;
+    background-color: #efeddf; /* Color 5: Fondo claro */
+}
+
+.yt-search-container {
+    display: flex;
+    width: 600px;
+    max-width: 90vw;
+    height: 40px;
+}
+
+.yt-search-input {
+    flex: 1;
+    border: 1px solid #caa0b3; /* Color 3 */
+    border-radius: 40px 0 0 40px;
+    padding: 0 20px;
+    font-size: 16px;
+    background: white;
+    color: #7b3774; /* Color 1: Letra oscura */
+}
+
+.yt-search-btn {
+    width: 64px;
+    background: #e7dad8; /* Color 4 */
+    border: 1px solid #caa0b3;
+    border-left: none;
+    border-radius: 0 40px 40px 0;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.resultado-container {
+    margin-top: 30px;
+    text-align: center;
+    max-width: 500px;
+    padding: 20px;
+    background: rgba(231, 218, 216, 0.6); /* Color 4 transparente */
+    border-radius: 12px;
+}
+
+.mensaje-validacion {
+    color: #7b3774; /* Color 1 */
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.btn-seguimiento {
+    background: #a24d7f; /* Color 2 */
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-seguimiento:hover { opacity: 0.9; }
