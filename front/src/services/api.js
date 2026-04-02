@@ -23,3 +23,13 @@ export const getSeguimientos = async (idUsuario) => {
     const response = await fetch(`${BASE_URL}/seguimientos/usuario/${idUsuario}`);
     return response.json();
 };
+
+export const getImagenEvento = async (url) => {
+    const res = await fetch(`${BASE_URL}/scrape/imagen?url=${encodeURIComponent(url)}`);
+    return res.json();
+};
+
+export const verificarDisponibilidad = async (url, selector) => {
+    const res = await fetch(`${BASE_URL}/scrape/disponibilidad?url=${encodeURIComponent(url)}&selector=${encodeURIComponent(selector)}`);
+    return res.json();
+};

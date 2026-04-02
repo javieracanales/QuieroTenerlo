@@ -1,15 +1,59 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getSeguimientos } from '../services/api'; 
+import { getSeguimientos, getImagenEvento } from '../services/api'; 
 import '../assets/perfil.css';
 
+// --- SUB-COMPONENTE PARA CADA TARJETA ---
+const TarjetaSeguimiento = ({ item, formatearNombre, eliminar }) => {
+    const [thumbnail, setThumbnail] = useState(null);
+    const [cargandoImagen, setCargandoImagen] = useState(true);
+
+    useEffect(() => {
+        const cargarImagen = async () => {
+            if (item.link && item.tipo === 'evento') {
+                try {
+                    const response = await getImagenEvento(item.link);
+                    if (response.success && response.imagenUrl) {
+                        setThumbnail(response.imagenUrl);
+                    }
+                } catch (error) {
+                    console.error("Error cargando imagen:", error);
+                } finally {
+                    setCargandoImagen(false);
+                }
+            } else {
+                setCargandoImagen(false);
+            }
+        };
+        cargarImagen();
+    }, [item.link, item.tipo]);
+
+    return (
+        <div className="yt-card-seguimiento">
+            <div className={`yt-thumbnail ${cargandoImagen ? 'loading' : ''}`}>
+                {thumbnail ? (
+                    <img src={thumbnail} alt="Evento" className="thumbnail-img" />
+                ) : (
+                    <span className="icon-display">{item.tipo === 'evento' ? '🎫' : '📦'}</span>
+                )}
+                <span className="badge-tipo">{item.tipo}</span>
+            </div>
+            <div className="yt-details">
+                <h4 className="yt-title">{formatearNombre(item.link)}</h4>
+                <p className="yt-status">Estado: <strong>{item.estado}</strong></p>
+                <div className="yt-card-actions">
+                    <a href={item.link} target="_blank" rel="noreferrer" className="yt-link">Ver Link</a>
+                    <button className="btn-delete-yt" onClick={() => eliminar(item.id)}>🗑️</button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+// --- COMPONENTE PRINCIPAL ---
 const Perfil = () => {
     const navigate = useNavigate();
-    const fileInputRef = useRef(null);
     const [user, setUser] = useState(null);
-    const [editMode, setEditMode] = useState(false);
-    const [formData, setFormData] = useState({});
-    const [profileImage, setProfileImage] = useState(null);
     const [seguimientos, setSeguimientos] = useState([]);
 
     useEffect(() => {
@@ -17,8 +61,6 @@ const Perfil = () => {
         if (loggedUser) {
             const parsedUser = JSON.parse(loggedUser);
             setUser(parsedUser);
-            setFormData(parsedUser);
-            if (parsedUser.fotoPerfil) setProfileImage(parsedUser.fotoPerfil);
             cargarSeguimientosDesdeBD(parsedUser.id);
         } else {
             navigate('/login'); 
@@ -36,15 +78,11 @@ const Perfil = () => {
         }
     };
 
-    // Función para extraer y limpiar el nombre desde el link
     const formatearNombreEvento = (url) => {
         if (!url) return "Evento";
         try {
             const urlObj = new URL(url);
-            const pathSegments = urlObj.pathname.split('/').filter(segment => segment !== "");
-            // Tomamos el último segmento (ej: "bts-world-tour-...")
-            const slug = pathSegments[pathSegments.length - 1];
-            // Reemplazamos guiones por espacios y ponemos en mayúscula la primera letra
+            const slug = urlObj.pathname.split('/').filter(s => s).pop();
             return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
         } catch (e) {
             return "Ver Seguimiento";
@@ -52,73 +90,57 @@ const Perfil = () => {
     };
 
     const eliminarSeguimiento = (id) => {
-        const filtrados = seguimientos.filter((item) => item.id !== id);
-        setSeguimientos(filtrados);
-    };
-
-    const handleSave = () => {
-        const updatedUser = { ...user, ...formData };
-        setUser(updatedUser);
-        localStorage.setItem('usuario', JSON.stringify(updatedUser));
-        setEditMode(false);
-        alert("Datos actualizados correctamente");
+        setSeguimientos(prev => prev.filter(item => item.id !== id));
     };
 
     if (!user) return null;
 
     return (
         <div className="perfil-layout">
-            <div className="perfil-container">
-                {/* ... (Sidebar se mantiene igual) */}
-                <div className="perfil-sidebar">
-                    <div className={`perfil-avatar ${editMode ? 'editable' : ''}`} onClick={() => editMode && fileInputRef.current.click()}>
-                        {profileImage ? <img src={profileImage} alt="Perfil" className="avatar-img" /> : <span className="avatar-letter">{user.nombre?.charAt(0).toUpperCase()}</span>}
-                    </div>
-                    <h2 className="display-name">{user.nombre}</h2>
-                    <button className="edit-toggle-btn" onClick={() => setEditMode(!editMode)}>
-                        {editMode ? 'Cancelar' : 'Editar Perfil'}
-                    </button>
-                </div>
-
-                <div className="perfil-content">
-                    {editMode ? (
-                        <div className="info-grid">
-                            <h1 className="section-title">Editar Información</h1>
-                            <div className="info-item">
-                                <label>Nombre Completo</label>
-                                <input value={formData.nombre || ''} onChange={e => setFormData({...formData, nombre: e.target.value})} />
-                            </div>
-                            <button className="save-button" onClick={handleSave}>Guardar Cambios</button>
+            <div className="perfil-main-wrapper">
+                
+                {/* LADO IZQUIERDO: Información del Usuario (Recuadro Transparente) */}
+                <aside className="perfil-sidebar-container">
+                    <div className="perfil-card-info">
+                        <div className="perfil-avatar">
+                            <span className="avatar-letter">{user.nombre?.charAt(0).toUpperCase()}</span>
                         </div>
-                    ) : (
-                        <>
-                            <h1 className="section-title">Mis Seguimientos</h1>
-                            <div className="seguimientos-galeria">
-                                {seguimientos.length > 0 ? (
-                                    seguimientos.map((item) => (
-                                        <div key={item.id} className="yt-card-seguimiento">
-                                            <div className="yt-thumbnail">
-                                                <span className="badge-tipo">{item.tipo}</span>
-                                                <span className="icon-display">{item.tipo === 'evento' ? '🎫' : '📦'}</span>
-                                            </div>
-                                            <div className="yt-details">
-                                                {/* Título dinámico desde el link */}
-                                                <h4 className="yt-title">{formatearNombreEvento(item.link)}</h4>
-                                                <p className="yt-status">Estado: <strong>{item.estado}</strong></p>
-                                                <div className="yt-card-actions">
-                                                    <a href={item.link} target="_blank" rel="noreferrer" className="yt-link">Ver Link</a>
-                                                    <button className="btn-delete-yt" onClick={() => eliminarSeguimiento(item.id)}>🗑️</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))
-                                ) : (
-                                    <p className="no-data">Aún no tienes seguimientos activos.</p>
-                                )}
+                        <h2 className="display-name">{user.nombre}</h2>
+                        <p className="user-email">{user.email || 'Usuario de QuieroTenerlo'}</p>
+                        <div className="sidebar-stats">
+                            <div className="stat-item">
+                                <strong>{seguimientos.length}</strong>
+                                <span>Seguimientos</span>
                             </div>
-                        </>
-                    )}
-                </div>
+                        </div>
+                        <button className="edit-btn">Editar Perfil</button>
+                    </div>
+                </aside>
+
+                {/* LADO DERECHO: Galería de Seguimientos (Sin recuadro) */}
+                <main className="perfil-content-area">
+                    <header className="content-header">
+                        <h1 className="section-title">Mis Seguimientos</h1>
+                    </header>
+                    
+                    <div className="seguimientos-galeria">
+                        {seguimientos.length > 0 ? (
+                            seguimientos.map((item) => (
+                                <TarjetaSeguimiento 
+                                    key={item.id} 
+                                    item={item} 
+                                    formatearNombre={formatearNombreEvento}
+                                    eliminar={eliminarSeguimiento}
+                                />
+                            ))
+                        ) : (
+                            <div className="no-data-container">
+                                <p className="no-data">Aún no tienes seguimientos activos.</p>
+                            </div>
+                        )}
+                    </div>
+                </main>
+
             </div>
         </div>
     );

@@ -25,30 +25,32 @@ const Monitoreo = () => {
         });
     };
 
-    const añadirSeguimiento = async () => {
-        const userString = localStorage.getItem('usuario');
-        if (!userString) return alert("Debes iniciar sesión");
+  // Importa el servicio si prefieres, o corrige la URL directa:
+const añadirSeguimiento = async () => {
+    const userString = localStorage.getItem('usuario');
+    if (!userString) return alert("Debes iniciar sesión");
 
-        const parsedUser = JSON.parse(userString);
+    const parsedUser = JSON.parse(userString);
 
-        try {
-            // PETICIÓN AL CONTROLLER DEL BACKEND 
-            const response = await axios.post('http://localhost:5000/api/seguimientos/registrar', {
-                url: url,
-                origen: 'monitoreo',
-                id_usuario: parsedUser.id,
-                estadoInicial: productoEncontrado.estado
-            });
+    try {
+        // CORRECCIÓN: Puerto 3001 y propiedad 'tipo' en lugar de 'origen'
+        const response = await axios.post('http://localhost:3001/api/seguimientos/registrar', {
+            url: url,
+            tipo: 'monitoreo', // Se cambió 'origen' por 'tipo' para que coincida con el controller
+            id_usuario: parsedUser.id,
+            estadoInicial: productoEncontrado.estado
+        });
 
-            if (response.data.success) {
-                alert("Producto añadido a tu perfil con éxito.");
-                setMensaje(null);
-                setUrl('');
-            }
-        } catch (error) {
-            alert("Error al registrar el monitoreo en el servidor.");
+        if (response.data.success) {
+            alert("Producto añadido a tu perfil con éxito.");
+            setMensaje(null);
+            setUrl('');
         }
-    };
+    } catch (error) {
+        console.error(error);
+        alert("Error al registrar el monitoreo en el servidor.");
+    }
+};
 
     return (
         <div className="monitoreo-layout">
