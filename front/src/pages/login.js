@@ -20,18 +20,15 @@ const Login = () => {
         let nuevosErrores = {};
         const { contrasena } = formData;
         
-        // 1. Validar largo mínimo
         if (contrasena.length < 5) {
             nuevosErrores.contrasena = "Mínimo 5 caracteres.";
         }
 
-        // 2. NUEVA VALIDACIÓN: Debe incluir al menos un número
         const tieneNumero = /\d/.test(contrasena);
         if (!tieneNumero) {
             nuevosErrores.contrasena = (nuevosErrores.contrasena || "") + " Debe incluir un número.";
         }
 
-        // 3. Validar que las contraseñas coincidan (solo en registro)
         if (contrasena !== confirmarContrasena) {
             nuevosErrores.confirmar = "Las contraseñas no coinciden.";
         }
@@ -42,24 +39,23 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setErrores({}); // Limpiar errores visuales al intentar enviar
+        setErrores({});
+        const dataToSend = isLogin 
+            ? { correo_electronico: formData.correo_electronico, contrasena: formData.contrasena }
+            : formData;
 
-        // Validamos solo si es un registro
         if (!isLogin && !validarFormulario()) return;
 
         try {
-            const result = isLogin ? await login(formData) : await register(formData);
+            const result = isLogin ? await login(dataToSend) : await register(dataToSend);
 
-            if (result.success || (result.data && !isLogin)) {
-                // Guardamos los datos del usuario en localStorage para el Perfil
-                const userToSave = isLogin ? result.user : (result.data ? result.data[0] : formData);
-                localStorage.setItem('usuario', JSON.stringify(userToSave));
-                
-                // Redireccionamos a la página de perfil
+            // Verificamos success según la respuesta de tu backend
+            if (result.success) {
+                // Guardamos en localStorage lo que responda el servidor (id, nombre, correo)
+                localStorage.setItem('usuario', JSON.stringify(result.data));
                 navigate('/perfil');
             } else {
-                // Mostramos el error del servidor debajo del botón
-                setErrores({ general: result.message || "Credenciales incorrectas" });
+                setErrores({ general: result.message || "Error en la operación" });
             }
         } catch (error) {
             setErrores({ general: "Error de conexión con el servidor (Puerto 3001)." });

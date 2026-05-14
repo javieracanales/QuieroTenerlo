@@ -1,6 +1,6 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
-const { supabase } = require('../config/supabase.js');
+
 
 const SCRAPE_DO_TOKEN = process.env.SCRAPE_DO_TOKEN;
 

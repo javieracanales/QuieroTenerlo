@@ -1,4 +1,4 @@
-const { supabase } = require('../config/supabase.js');
+
 
 exports.crearSeguimiento = async (req, res) => {
     const { url, tipo, id_usuario, estadoInicial } = req.body;

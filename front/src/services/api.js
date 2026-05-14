@@ -1,7 +1,6 @@
 const BASE_URL = 'http://localhost:3001/api';
 
 export const login = async (credentials) => {
-    // Usamos BASE_URL para ser consistentes
     const response = await fetch(`${BASE_URL}/usuarios/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
